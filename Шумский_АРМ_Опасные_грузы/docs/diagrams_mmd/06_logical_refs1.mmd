@@ -1,0 +1,27 @@
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+erDiagram
+    КЛАСС {
+        int id PK "идентификатор"
+        string code "код класса"
+        string name "название"
+        string description "описание"
+    }
+    НОМЕР_ООН {
+        int id PK "идентификатор"
+        string un_code "номер ООН"
+        string proper_name "наименование"
+        int class_id FK "класс"
+        string packing_group "группа упаковки"
+        int air_forbidden "запрет"
+    }
+    МЕСТО_ХРАНЕНИЯ {
+        int id PK "идентификатор"
+        string code "код"
+        string name "название"
+        string kind "тип"
+        real capacity_kg "вместимость"
+        string allowed_classes "классы"
+    }
+    КЛАСС ||--o{ НОМЕР_ООН : "классифицирует"
+    НОМЕР_ООН ||--o{ ГРУЗОВОЕ_МЕСТО : "описывает"
+    МЕСТО_ХРАНЕНИЯ ||--o{ ГРУЗОВОЕ_МЕСТО : "размещает"

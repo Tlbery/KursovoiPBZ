@@ -1,0 +1,17 @@
+stateDiagram-v2
+    state "Зарегистрирована" as Reg
+    state "На проверке" as Check
+    state "Допущена" as Accept
+    state "Загружена" as Load
+    state "Отклонена" as Reject
+    state "Закрыта" as Close
+    [*] --> Reg : приём партии
+    Reg --> Check : передана инспектору
+    Reg --> Reject : отказ до проверки
+    Check --> Accept : проверка пройдена
+    Check --> Reject : критическое нарушение
+    Accept --> Load : погрузка на борт
+    Accept --> Reject : отмена перевозки
+    Load --> Close : рейс выполнен
+    Reject --> [*]
+    Close --> [*]

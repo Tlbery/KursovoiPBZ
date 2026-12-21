@@ -1,0 +1,24 @@
+flowchart TD
+    subgraph UI["Интерфейс Tkinter"]
+        P1["Журнал партий"]
+        P2["Проверки"]
+        P3["Нарушения"]
+        P4["Инциденты"]
+        P5["Отчёты"]
+        P6["Справочники"]
+    end
+    subgraph SVC["Сервисный слой"]
+        S1["DgService<br/>бизнес-правила"]
+        S2["Транзакции<br/>и проверки"]
+        S3["Отчёты<br/>и экспорт"]
+    end
+    subgraph DATA["Слой доступа к данным"]
+        D1["Database<br/>параметризованные запросы"]
+        D2["Соединение SQLite<br/>внешние ключи"]
+    end
+    DB[("Файл базы данных<br/>dg_inspector.db")]
+    SQL["schema.sql<br/>seed.sql"]
+    UI --> SVC
+    SVC --> DATA
+    DATA --> DB
+    SQL --> DB

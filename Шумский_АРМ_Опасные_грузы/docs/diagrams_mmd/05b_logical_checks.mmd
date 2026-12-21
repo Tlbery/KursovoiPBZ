@@ -1,0 +1,29 @@
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+erDiagram
+    ПРОВЕРКА {
+        int id PK "идентификатор"
+        int shipment_id FK "партия"
+        int inspector_id FK "инспектор"
+        string kind "вид проверки"
+        datetime started_at "начало"
+        datetime finished_at "окончание"
+        string result "результат"
+    }
+    РЕЗУЛЬТАТ_ПРОВЕРКИ {
+        int id PK "идентификатор"
+        int inspection_id FK "проверка"
+        int check_item_id FK "пункт"
+        string result "результат"
+        string comment "комментарий"
+    }
+    НАРУШЕНИЕ {
+        int id PK "идентификатор"
+        int inspection_id FK "проверка"
+        int check_item_id FK "пункт"
+        string severity "тяжесть"
+        string description "описание"
+        date due_date "срок"
+        string status "статус"
+    }
+    ПРОВЕРКА ||--o{ РЕЗУЛЬТАТ_ПРОВЕРКИ : "включает"
+    ПРОВЕРКА ||--o{ НАРУШЕНИЕ : "выявляет"

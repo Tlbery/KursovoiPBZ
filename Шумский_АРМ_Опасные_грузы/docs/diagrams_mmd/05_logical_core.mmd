@@ -1,0 +1,38 @@
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+erDiagram
+    ПАРТИЯ {
+        int id PK "идентификатор"
+        string number "номер партии"
+        string awb_no "авианакладная"
+        date accepted_at "дата приёма"
+        string flight_no "рейс"
+        string destination "назначение"
+        int shipper_id FK "отправитель"
+        int consignee_id FK "получатель"
+        int carrier_id FK "перевозчик"
+        int location_id FK "место хранения"
+        real total_weight_kg "общий вес"
+        string status "статус"
+    }
+    ДЕКЛАРАЦИЯ {
+        int id PK "идентификатор"
+        int shipment_id FK "партия"
+        string number "номер"
+        date signed_at "дата подписания"
+        int verified "признак проверки"
+        int verified_by FK "проверил"
+        string status "статус"
+    }
+    ГРУЗОВОЕ_МЕСТО {
+        int id PK "идентификатор"
+        int shipment_id FK "партия"
+        int un_id FK "номер ООН"
+        int places "количество мест"
+        real gross_weight_kg "вес брутто"
+        real net_weight_kg "вес нетто"
+        string packing_type "тип упаковки"
+        string packing_group "группа упаковки"
+        string status "статус"
+    }
+    ПАРТИЯ ||--|| ДЕКЛАРАЦИЯ : "оформляется"
+    ПАРТИЯ ||--o{ ГРУЗОВОЕ_МЕСТО : "содержит"

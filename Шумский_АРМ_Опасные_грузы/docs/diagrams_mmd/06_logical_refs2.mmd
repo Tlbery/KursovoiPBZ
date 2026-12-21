@@ -1,0 +1,39 @@
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+erDiagram
+    КОНТРАГЕНТ {
+        int id PK "идентификатор"
+        string name "наименование"
+        string kind "тип"
+        string country "страна"
+        string city "город"
+        string permit_no "разрешение"
+    }
+    СОТРУДНИК {
+        int id PK "идентификатор"
+        string full_name "ФИО"
+        string position "должность"
+        string dg_categories "категории"
+        date hired_at "принят"
+        int active "работает"
+    }
+    ОБУЧЕНИЕ {
+        int id PK "идентификатор"
+        int staff_id FK "сотрудник"
+        string program "программа"
+        date completed_at "проведено"
+        date valid_until "действует до"
+        string result "результат"
+    }
+    ПУНКТ_ЧЕКЛИСТА {
+        int id PK "идентификатор"
+        string code "код"
+        string category "категория"
+        string text "пункт"
+        string reference "норма"
+        int critical "критический"
+    }
+    КОНТРАГЕНТ ||--o{ ПАРТИЯ : "участвует"
+    СОТРУДНИК ||--o{ ПРОВЕРКА : "проводит"
+    СОТРУДНИК ||--o{ ОБУЧЕНИЕ : "проходит"
+    ПУНКТ_ЧЕКЛИСТА ||--o{ РЕЗУЛЬТАТ_ПРОВЕРКИ : "проверяется"
+    ПУНКТ_ЧЕКЛИСТА ||--o{ НАРУШЕНИЕ : "объясняет"

@@ -1,0 +1,27 @@
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+erDiagram
+    ПАРТИЯ {
+        int id PK "идентификатор"
+        string number "номер партии"
+        string status "статус"
+    }
+    ИНЦИДЕНТ {
+        int id PK "идентификатор"
+        int shipment_id FK "партия"
+        datetime occurred_at "дата"
+        string kind "тип"
+        int location_id FK "место"
+        string description "описание"
+        real damage_rub "ущерб"
+        string status "статус"
+    }
+    ИСТОРИЯ_СТАТУСОВ {
+        int id PK "идентификатор"
+        int shipment_id FK "партия"
+        string old_status "было"
+        string new_status "стало"
+        datetime changed_at "когда"
+        string comment "комментарий"
+    }
+    ПАРТИЯ ||--o{ ИНЦИДЕНТ : "связана"
+    ПАРТИЯ ||--o{ ИСТОРИЯ_СТАТУСОВ : "фиксирует"
